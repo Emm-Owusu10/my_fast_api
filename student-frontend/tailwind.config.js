@@ -1,14 +1,14 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  content: ["./index.html", "./src/**/*.{js,jsx,}"],
   theme: {
     extend: {
       colors: {
-        primary: "#0B1F3A",
-        secondary: "#1E3A8A",
-        accent: "#00C2FF",
-        surface: "#F5F7FA",
-        textlight: "#E5E7EB",
+        fdcDark: "#0A0F1F",
+        fdcBlueDark: "#0F1C3F",
+        fdcPrimary: "#1D4ED8",
+        fdcAccent: "#00BFFF",
+        fdcText: "#F1F5F9",
       },
     },
   },

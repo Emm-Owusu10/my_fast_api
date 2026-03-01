@@ -71,3 +71,27 @@ def delete_student(student_id: int, db: Session = Depends(get_db)):
     db.delete(student)
     db.commit()
     return {"message": "Student deleted"}
+
+@app.put("/students/{student_id}", response_model=StudentResponse)
+def update_student(
+    student_id: int,
+    student: StudentBase,
+    db: Session = Depends(get_db)
+):
+    # Check if student exists
+    db_student = db.query(models.StudentModel).filter(
+        models.StudentModel.id == student_id
+    ).first()
+
+    if not db_student:
+        raise HTTPException(status_code=404, detail="Student not found")
+
+    # Update fields
+    db_student.name = student.name
+    db_student.age = student.age
+    db_student.year = student.year
+
+    db.commit()
+    db.refresh(db_student)
+
+    return db_student
